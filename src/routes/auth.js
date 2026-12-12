@@ -28,7 +28,7 @@ router.post('/api/login', rateLimiter({ windowMs: 60_000, max: 10 }), async (c) 
 
   const ADMIN_NAME = String(c.env.ADMIN_NAME || 'admin').trim().toLowerCase();
   const ADMIN_PASSWORD = c.env.ADMIN_PASSWORD || c.env.ADMIN_PASS || '';
-  const GUEST_PASSWORD = c.env.GUEST_PASSWORD || '';
+  const GUEST_PASSWORD = '';
   const JWT_TOKEN = c.env.JWT_TOKEN || c.env.JWT_SECRET || '';
   const SESSION_EXPIRE_DAYS = parseInt(c.env.SESSION_EXPIRE_DAYS, 10) || 7;
 
@@ -37,6 +37,7 @@ router.post('/api/login', rateLimiter({ windowMs: 60_000, max: 10 }), async (c) 
 
   const name = String(body.username || '').trim().toLowerCase();
   const password = String(body.password || '').trim();
+  if (name === 'guest') return c.text('Guest disabled',403);
   if (!name || !password) return c.text('用户名或密码不能为空', 400);
 
   // 管理员

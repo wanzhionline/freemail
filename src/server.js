@@ -1,3 +1,4 @@
+import {dispatch,cleanup} from './visitors.js';
 /**
  * Freemail 主入口
  * @module server
@@ -37,7 +38,8 @@ app.route('/', apiRoutes);
 app.route('/', staticRoutes);
 
 export default {
-  fetch: app.fetch,
+  fetch: (req,env,ctx)=>dispatch(req,env,ctx,app.fetch),
+  async scheduled(event,env,ctx){await cleanup(env)},
   async email(message, env, ctx) {
     return handleEmailEvent(message, env, ctx);
   }

@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>临时收件箱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#182941;font:15px/1.65 system-ui}main{max-width:840px;margin:auto;padding:5vw 16px}header,nav,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}a{color:#36628b}h1{font-size:26px}section{background:white;border:1px solid #dfe7ef;border-radius:18px;padding:clamp(14px,4vw,28px);margin:12px 0}button,select,input{border:1px solid #d6e1ec;background:white;color:inherit;font:inherit;border-radius:9px;padding:9px 12px;min-width:0;max-width:100%}button{cursor:pointer}button:hover{border-color:#18867d}button:disabled{opacity:.55}#copy,form button{background:#096e68;color:white;border:0}select,input{flex:1 1 140px}#boxes{font-weight:600;flex-basis:260px}small,p{color:#597087}#status{color:#ab4018}article{border-top:1px solid #e6edf2;padding:14px 0;overflow-wrap:anywhere}article button{display:block;border:none;font-weight:600;text-align:left;padding:4px 0;color:#165f76}pre{white-space:pre-wrap;font:inherit;background:#f6f9fc;padding:14px}#remove{color:#a24131}footer{color:#597087;font-size:13px}
+</style>
+<main><header><h1>临时收件箱</h1><a href="/login">管理员登录</a></header>
+<section><nav><select id="boxes" aria-label="当前邮箱"></select><button id="copy">复制地址</button><button id="remove">移除邮箱</button></nav><p id="expiry"></p>
+<form id="form"><input id="prefix" placeholder="可选前缀（字母或数字）" maxlength="20" pattern="[a-zA-Z0-9]{0,20}"><select id="domains" aria-label="收件域名"></select><button>新建邮箱</button></form>
+<small>地址会自动附加随机字符。清除浏览器 Cookie 后无法找回。</small></section>
+<div id="status" role="status"></div><section><header><strong>收到的邮件</strong><button id="refresh">刷新</button></header><div id="messages"></div></section>
+<footer>仅支持收件 · 显示最近 50 封 · 管理员可查看邮件，请勿用于重要账号或敏感信息。</footer></main><script src="/js/inbox.js"></script></html>
